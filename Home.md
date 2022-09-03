@@ -2,7 +2,7 @@ Welcome to the WRFCOM wiki!
 
 Here is a rough (to-be) contents list:
 
-* Intro
+* Intro (This page)
 * Hardware overview
 * M8Q GPS difference SAM and ZOE
 * To use sensors or not
