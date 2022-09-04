@@ -1,0 +1,62 @@
+Let's have a wander through the hardware I've tested in this project.
+
+## The controller
+The primary controller for this project is the [Adafruit ESP32 S3 Feather 8MB no PSRAM][ESP32-8MB-NOPS]. During my playing with this board, I could not get the SPIFFS to work at all, and this was the same for all of the ESP32 boards I tried. This means I had to get creative with the web server components as I could not use static pages. You will need to use the '`Huge App`' mode as the binary is large. This means you need the 4MB feather at a minimum.
+
+The great thing about this board is that it has a QWIIC port onboard, is configured to run from a [3.7v LiPO battery][BATTERY-1200AH] and has a BMS chip onboard so you can monitor battery status and charge it when powered through the USB port. The amperage of this battery is not particularly important, the 1,200mAh one I have lasts a good couple of hours. The important thing though is the dimensions. Since this all fits in a 3D printed frame... well, we can make more I guess.
+
+In terms of other specs, this board is dual-core with a 240MHz CPU on it. For a microcontroller, that's pretty nice. A downside to this board is that it does not do a full Bluetooth stack. It does do the Low Energy version, BLE, so that worked ok in basic testing and I need to experiment more with 2-way control and variable setting like the web interface has. The WiFi is stable and reliable.
+
+[ESP32-8MB-NOPS]: https://thepihut.com/products/adafruit-esp32-s3-feather-with-stemma-qt-qwiic-8mb-flash-no-psram
+[BATTERY-1200AH]: https://shop.pimoroni.com/products/lipo-battery-pack?variant=20429082183
+
+## Data logging
+The primary purpose of this project is to record all the data and flight dynamics that I could. One option would be to store the data in memory somewhere and work out how to get it off, but that was quickly replaced by the idea of an SD card, just in case of an especially 'hard' landing. That all seemed like quite the overhead so the [Qwiic OpenLog][OPENLOG-QWIIC] was chosen to offload all that work. I briefly looked at the [OpenLog Artimis][OPENLOG-ARTIMIS] as it connects to a bunch of sensors out of the box. I discounted this based on price and the fact I wanted to track some things so I can deploy a parachute later. It also didn't handle all of the sensors I wanted to use so would be more work later.
+
+The good thing about this unit is that it is a standard stream in the code, like '`Serial`' so you can just write to it in the same way, and it will handle all of the file management for you.
+
+[OPENLOG-QWIIC]: https://coolcomponents.co.uk/products/qwiic-openlog
+[OPENLOG-ARTIMIS]: https://thepihut.com/products/sparkfun-openlog-artemis
+
+## Location
+The original heart of this project was a GPS device. I was thinking of using a barometric sensor for triggering the parachute but thought it would be nice to go the full latitude and longitude as well, I should then be able to draw pretty pictures on a map later. We will get into this more later but GPS devices are notoriously inaccurate in altitude. I blame physics, but it's the reason you struggle to get 3D images in Google Earth rendered from GPS data. A 2-metre accuracy on the ground isn't that bad but in altitude, it can be quite the problem.
+
+Two devices have been tested with this project. Both of them are based on the M8Q chipset, and these were the [ZOE-M8Q][GPS-ZOE] and the [SAM-M8Q][GPS-SAM]. The SAM version is quite a capable device. It boasts a refresh rate of 18Hz and a lot of GPS networks (just not the Chinese GPS system). It is a large board though, and the Antenna is already fixed on the board. The ZOE version does everything the SAM one does, with the addition of the Chinese GPS system. It does not provide any better performance though. You also need an external u.Fl antenna. I started with the [Small u.Fl antenna][GPS-UFL-SMALL], but the performance was only 'OK'. After upgrading to the [large u.Fl antenna][GPS-UFL-LARGE] it was as good as the SAM module. If you're not in China, is the upgrade for the price worth it? Not particularly in my opinion.
+
+[GPS-ZOE]: https://coolcomponents.co.uk/products/gps-breakout-zoe-m8q-qwiic-gps-15193?_pos=4&_sid=be51299a5&_ss=r
+[GPS-UFL-SMALL]: https://thepihut.com/products/passive-gps-antenna-ufl-9mm-x-9mm-2dbi-gain
+[GPS-UFL-LARGE]: https://thepihut.com/products/passive-gps-antenna-ufl-15mm-x-15mm-1-dbi-gain?variant=27739956369
+[GPS-SAM]: https://coolcomponents.co.uk/products/gps-breakout-chip-antenna-sam-m8q-qwiic-gps-15210
+
+## Along for the ride
+All of the bits mentioned so far are good enough to draw pretty pictures and manage a parachute (which we will come onto later). It might also be nice to track temperature, barometric pressure, g-forces, rotations, directions, maybe have a real-time clock for logging?
+
+### Environment Monitoring Unit (EMU)
+Initially, temperature seemed like a really good idea. In retrospect, it was pointless because of the heat generated by all of the other stuff around the sensors accuracy was way out. This leaves pressure, but if the pressure unit reports altitude, this will be very wrong anyway. I found all this out using the [QWIIC BMP390][BMP390] as it was a high-precision device. Looking around, I also found the [QWIIC DSP310][DPS310]. It was also labelled as a high-precision device but is cheaper. In testing it works just as well although I couldn't compare them against each other - there are a few websites out there that do this. Both devices have options, like oversampling, that can improve the output. There is a tradeoff here though, in that if you set the maximum oversampling you get a much nice curve on a graph and a lot less noise. Sounds great, but you do lose some accuracy in terms of peaks and such. More experimentation is required to see if ramping up the sample rate will make this work better.
+
+[BMP390]: https://shop.pimoroni.com/products/adafruit-bmp390-precision-barometric-pressure-and-altimeter-stemma-qt-qwiic?variant=32302189346899
+[DPS310]: https://thepihut.com/products/adafruit-dps310-precision-barometric-pressure-altitude-sensor
+
+### Inertial Monitoring Unit (IMU)
+Accelerations, G-forces, magnetometers, gyros... all sound fun. Testing started with the [LSM6DSO32 6DOF 32G sensor][LSM6DSO32]. I read somewhere that accelerations can exceed 30G so I thought it was possible to capture this. Silly me. Sensors are pretty much point-in-time - meaning that they will tell you how things are at the point you ask for them. Even if you use oversampling to smooth the data, you will still only see things in the very recent past. To see the really high accelerations you would need to ask it at the exact moment it happens and since the super high peak only happens for a few milliseconds, the chances are low that you'd see it. This sensor performed well, I guess, I don't really know how to use the data all that much.
+
+Since I couldn't see anything above 6G in testing, I went for a more standard device, but with 9DOF... magnetometers. I upgrade to the LSM6DSOX + LIS3MDL QWIIC sensor pack][LSM6DSOX-LIS3MDL], and yep, it captures the magnetic force of the planet as well.
+
+Both of these accelerometers seem to be saying the Earth's gravitational force is about 1.02g. This could be my crappy understanding of 3D vector magnitude calculation, rounding errors, inaccurate sensors, or... well... other stuff.
+
+[LSM6DSO32]: https://thepihut.com/products/adafruit-lsm6dso32-6-dof-accelerometer-and-gyroscope
+[LSM6DSOX-LIS3MDL]: https://thepihut.com/products/adafruit-lsm6dsox-lis3mdl-precision-9-dof-imu?variant=31618642182206
+
+### Real-time clock
+The GPS unit comes with one onboard, but it only last 4 hours after being powered off. Why would you want one anyway? Well I thought it would be good for log file management and tracking launch information. But, you won't be using the thing without an active GPS... true... I tested one anyway. I used the [QWIIC PCf8523 RTC module][PCf8523]. Yep it worked.
+
+[PCf8523]: https://thepihut.com/products/adafruit-pcf8523-real-time-clock-breakout-board-stemma-qt-qwiic
+
+## Parachute deployment
+Having seen how hard these rockets land, I wanted a parachute deployment mechanism. I thought about a few styles from simple apogee styles that just used the air pressure at launch to keep the node cone on and then would open once this pressure dissipated, all the way up to clever flaps, pods and separating payload bays. I settled for a radial deployment system as this balanced the various factors of space, control, simplicity, compactness, and overall reliability. I started with a [standard 9g servo][SERVO-BIG] which was reliable and powerful. I also made an option using a [2g micro servo][SERVO-TINY] it was also reliable but has very little power in case something gets snagged.
+
+Both of these servos require your power voltage from the microcontroller to be stepped up to 5V. I did that with an [automatic step-up converter][SERVO-BUCK] in line with the power. I did look at some servos that are supposed to work at 3.7-4.2V but none really worked.
+
+[SERVO-BIG]: https://thepihut.com/products/servo-motor-sg92r-micro
+[SERVO-TINY]: https://www.amazon.co.uk/dp/B09NY5C4N8
+[SERVO-BUCK]: https://thepihut.com/products/dc-dc-automatic-step-up-down-power-module-3-15v-to-5v-600ma?variant=39824836886723
