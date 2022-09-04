@@ -4,6 +4,8 @@ The lightest configuration I came up with was the SAM GPS unit, the micro servo 
 
 Using a universal GPS config, full inertial and environmental measuring, a Real Time Clock and regular servo control, the unit measured in at 82mm and 128g.
 
+![image](https://user-images.githubusercontent.com/6493525/188311759-50523cb3-bc2a-4d98-aca0-d40f8176396a.png)
+
 This leads to the big question:
 
 ## Do you need all the sensors?
