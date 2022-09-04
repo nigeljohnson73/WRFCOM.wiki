@@ -1,11 +1,22 @@
-Welcome to the WRFCOM wiki!
+In June 2022 I was challenged to enter a water rocket competition. Given the experience of the team we had some simple goals: 
 
-Here is a rough (to-be) contents list:
+* Get a rocket to leave the launcher
+* Use 3D printing as much as possible
+* Don't come last (This was a stretch goal)
+* Win an award (A totally preposterous idea)
 
-* Intro (This page)
-* Hardware overview
-* M8Q GPS difference SAM and ZOE
-* To use sensors or not
-* Onboard temperature sensor issues
-* 3D Printed part differences and assembly guids
-* Flight videos and data analysis
+Due to various life events, 2 test flights were made prior to the event... both were bad. We had low expectations. 
+
+The first flight did leave the launcher; just.
+
+The second flight **REALLY** left the launcher, and we won the furthest rocket landing award (we also hit a tree for good measure).
+
+The third flight involved an egg... and it not breaking... we didn't do that well. 😄 
+
+So overall, we did really well on the goal list. 3D printing... Check.
+
+<img src="https://user-images.githubusercontent.com/6493525/188314388-4556ebe0-aae7-4ef3-8133-6d5273e17517.jpg" width="33%" />
+<img src="https://user-images.githubusercontent.com/6493525/188314878-c46141cd-cce7-4ac1-83d9-fb862b150ba6.png" width="33%" />
+<img src="https://user-images.githubusercontent.com/6493525/188314448-6de1a58e-e001-4adb-b0ac-4b94d92abcc9.png" width="33%" />
+
+What if we could track some of these flight details... Welcome to that journey.
