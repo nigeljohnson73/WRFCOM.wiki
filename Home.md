@@ -13,7 +13,7 @@ The second flight **REALLY** left the launcher, and we won the furthest rocket l
 
 The third flight involved an egg... and it not breaking... we didn't do that well. 😄 
 
-So overall, we did really well on the goal list. 3D printing... Check.
+So overall, we did really well on the goal list. 3D printing... <g-emoji class="g-emoji" alias="white_check_mark" fallback-src="https://github.githubassets.com/images/icons/emoji/unicode/2705.png">✅</g-emoji>
 
 <img src="https://user-images.githubusercontent.com/6493525/188314388-4556ebe0-aae7-4ef3-8133-6d5273e17517.jpg" width="33%" />
 <img src="https://user-images.githubusercontent.com/6493525/188314878-c46141cd-cce7-4ac1-83d9-fb862b150ba6.png" width="33%" />
