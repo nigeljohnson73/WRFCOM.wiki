@@ -9,7 +9,7 @@ Due to various life events, only 2 test flights were made prior to the event... 
 
 The first flight did leave the launcher; just.
 
-The second flight **REALLY** left the launcher, and totally by accident, we won the furthest rocket landing award (we also hit a tree for good measure - which you can see from the pictures is a cricket pitch and a football pitch away).
+The second flight **REALLY** left the launcher, and totally by accident, we won the furthest rocket landing award (we also hit a tree for good measure - which you can see from the picture below is a cricket pitch and a football pitch away).
 
 The third flight involved an egg, and it not breaking... we didn't do that well in this round. 😄 
 
