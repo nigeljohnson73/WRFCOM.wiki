@@ -20,3 +20,5 @@ So overall, we did really well on the goal list. Oh, 3D printing... <g-emoji cla
 <img src="https://user-images.githubusercontent.com/6493525/188314448-6de1a58e-e001-4adb-b0ac-4b94d92abcc9.png" width="33%" />
 
 What if we could track some of these flight details... Welcome to that journey and this project.
+
+Oh, it's important to note that this project is specifically built around the need to deliver an egg payload 70m from launch in one piece with the maximum amount of time in the air. It is not about maximum distance or altitude as these demand a whole load of other considerations around weight, size, and aerodynamics that we are not worried about here.
