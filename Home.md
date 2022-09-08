@@ -5,7 +5,7 @@ In June 2022 I was challenged to enter a water rocket competition. Given the exp
 * Don't come last (This was a stretch goal)
 * Win an award (A totally preposterous idea)
 
-Due to various life events, only 2 test flights were made prior to the event... both were bad. We had low expectations. 
+Due to various life events, only 2 test flights were made prior to the event... both were bad... and the launcher broke... We had low expectations. 
 
 The first flight did leave the launcher; just.
 
